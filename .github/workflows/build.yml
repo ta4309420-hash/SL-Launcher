@@ -3,7 +3,8 @@ name: Build SL Launcher for Windows
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches:
+      - main
     paths:
       - 'src/**'
       - 'package.json'
@@ -12,23 +13,23 @@ on:
 jobs:
   build-windows:
     runs-on: windows-latest
+
     steps:
-      - name: Checkout repository
+      - name: Download project
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Install Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Build Windows installers
+      - name: Build Windows EXE
         run: npm run build:win
 
-      - name: Upload EXE files
+      - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
           name: SL-Launcher-Windows
