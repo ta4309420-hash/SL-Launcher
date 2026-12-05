@@ -1,0 +1,19 @@
+{
+  "name": "sl-launcher",
+  "version": "0.5.0",
+  "description": "SL Launcher — neon game library for Windows",
+  "main": "src/main.js",
+  "author": "SL",
+  "license": "UNLICENSED",
+  "scripts": { "start": "electron .", "build:win": "electron-builder --win nsis portable" },
+  "devDependencies": { "electron": "^34.0.0", "electron-builder": "^25.1.8" },
+  "build": {
+    "appId": "com.sl.launcher",
+    "productName": "SL Launcher",
+    "directories": { "output": "dist" },
+    "files": ["src/**/*", "package.json"],
+    "win": { "target": ["nsis", "portable"] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true },
+    "portable": { "artifactName": "SL-Launcher-${version}-portable.${ext}" }
+  }
+}

@@ -1,0 +1,14 @@
+SL Launcher v0.5.0
+
+Build dependencies:
+- Node.js 20 or newer
+- npm (included with Node.js)
+- Electron 34.x
+- electron-builder 25.x
+
+GitHub Actions:
+- actions/checkout@v4
+- actions/setup-node@v4
+- actions/upload-artifact@v4
+
+No separate Python installation is required.
